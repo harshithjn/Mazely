@@ -1,0 +1,21 @@
+[0.830s] Invoking command in '/root/maze_ws/src/maze_solver': PYTHONPATH=/root/maze_ws/build/maze_solver/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/maze_ws/install/maze_solver/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/maze_solver build --build-base /root/maze_ws/build/maze_solver/build install --record /root/maze_ws/build/maze_solver/install.log --single-version-externally-managed install_data
+[1.139s] running egg_info
+[1.141s] writing ../../build/maze_solver/maze_solver.egg-info/PKG-INFO
+[1.141s] writing dependency_links to ../../build/maze_solver/maze_solver.egg-info/dependency_links.txt
+[1.142s] writing entry points to ../../build/maze_solver/maze_solver.egg-info/entry_points.txt
+[1.142s] writing requirements to ../../build/maze_solver/maze_solver.egg-info/requires.txt
+[1.142s] writing top-level names to ../../build/maze_solver/maze_solver.egg-info/top_level.txt
+[1.145s] reading manifest file '../../build/maze_solver/maze_solver.egg-info/SOURCES.txt'
+[1.146s] writing manifest file '../../build/maze_solver/maze_solver.egg-info/SOURCES.txt'
+[1.146s] running build
+[1.146s] running build_py
+[1.146s] running install
+[1.147s] running install_lib
+[1.149s] running install_data
+[1.149s] running install_egg_info
+[1.151s] removing '/root/maze_ws/install/maze_solver/lib/python3.10/site-packages/maze_solver-0.0.0-py3.10.egg-info' (and everything under it)
+[1.152s] Copying ../../build/maze_solver/maze_solver.egg-info to /root/maze_ws/install/maze_solver/lib/python3.10/site-packages/maze_solver-0.0.0-py3.10.egg-info
+[1.153s] running install_scripts
+[1.182s] Installing solver script to /root/maze_ws/install/maze_solver/lib/maze_solver
+[1.182s] writing list of installed files to '/root/maze_ws/build/maze_solver/install.log'
+[1.227s] Invoked command in '/root/maze_ws/src/maze_solver' returned '0': PYTHONPATH=/root/maze_ws/build/maze_solver/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/maze_ws/install/maze_solver/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/maze_solver build --build-base /root/maze_ws/build/maze_solver/build install --record /root/maze_ws/build/maze_solver/install.log --single-version-externally-managed install_data

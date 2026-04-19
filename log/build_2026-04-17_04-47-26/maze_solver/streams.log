@@ -1,0 +1,25 @@
+[0.905s] Invoking command in '/root/maze_ws/src/maze_solver': PYTHONPATH=/root/maze_ws/build/maze_solver/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/maze_ws/install/maze_solver/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/maze_solver build --build-base /root/maze_ws/build/maze_solver/build install --record /root/maze_ws/build/maze_solver/install.log --single-version-externally-managed install_data
+[1.282s] running egg_info
+[1.284s] writing ../../build/maze_solver/maze_solver.egg-info/PKG-INFO
+[1.284s] writing dependency_links to ../../build/maze_solver/maze_solver.egg-info/dependency_links.txt
+[1.284s] writing entry points to ../../build/maze_solver/maze_solver.egg-info/entry_points.txt
+[1.284s] writing requirements to ../../build/maze_solver/maze_solver.egg-info/requires.txt
+[1.285s] writing top-level names to ../../build/maze_solver/maze_solver.egg-info/top_level.txt
+[1.288s] reading manifest file '../../build/maze_solver/maze_solver.egg-info/SOURCES.txt'
+[1.290s] writing manifest file '../../build/maze_solver/maze_solver.egg-info/SOURCES.txt'
+[1.291s] running build
+[1.291s] running build_py
+[1.291s] copying maze_solver/solver_node.py -> /root/maze_ws/build/maze_solver/build/lib/maze_solver
+[1.292s] running install
+[1.292s] running install_lib
+[1.293s] copying /root/maze_ws/build/maze_solver/build/lib/maze_solver/solver_node.py -> /root/maze_ws/install/maze_solver/lib/python3.10/site-packages/maze_solver
+[1.295s] byte-compiling /root/maze_ws/install/maze_solver/lib/python3.10/site-packages/maze_solver/solver_node.py to solver_node.cpython-310.pyc
+[1.297s] Sorry: IndentationError: expected an indented block after function definition on line 133 (solver_node.py, line 134)
+[1.297s] running install_data
+[1.297s] running install_egg_info
+[1.301s] removing '/root/maze_ws/install/maze_solver/lib/python3.10/site-packages/maze_solver-0.0.0-py3.10.egg-info' (and everything under it)
+[1.302s] Copying ../../build/maze_solver/maze_solver.egg-info to /root/maze_ws/install/maze_solver/lib/python3.10/site-packages/maze_solver-0.0.0-py3.10.egg-info
+[1.303s] running install_scripts
+[1.346s] Installing solver script to /root/maze_ws/install/maze_solver/lib/maze_solver
+[1.346s] writing list of installed files to '/root/maze_ws/build/maze_solver/install.log'
+[1.394s] Invoked command in '/root/maze_ws/src/maze_solver' returned '0': PYTHONPATH=/root/maze_ws/build/maze_solver/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/maze_ws/install/maze_solver/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/maze_solver build --build-base /root/maze_ws/build/maze_solver/build install --record /root/maze_ws/build/maze_solver/install.log --single-version-externally-managed install_data
