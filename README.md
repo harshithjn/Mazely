@@ -1,28 +1,50 @@
-# Autonomous Maze Solving Robot
+# Mazely: ROS 2 Maze Solver Visualization
 
-This repository contains a ROS 2 package for an autonomous, differential-drive robot designed to successfully navigate and solve a configured maze using 2D LiDAR sensors. The project demonstrates core principles of autonomous robotics, including sensor processing, reactive state machines, and environmental simulation.
+Mazely is a ROS 2 project designed for visualizing autonomous maze-solving algorithms in a 2D "offline" environment using RViz2. It simulates a robot's exploration process through a configurable grid-based maze, publishing real-time occupancy grids and visualization markers.
 
-## Core Technologies
+## Features
 
-- **ROS 2 (Humble)**: The primary middleware framework. It handles all node communication, including subscribing to `/scan` (laser scan data) and publishing to `/cmd_vel` (velocity commands).
-- **Gazebo Simulator**: A robust 3D physical simulator used to model the custom robot and the walled maze environment.
-- **Python**: Used for writing the robotic control algorithms and high-level launch files.
-- **URDF / xacro**: Defines the physical specifications, joints, and sensor frames of the robot.
+- **Offline Simulation**: Run and visualize maze solving without needing a physical robot or heavy simulators like Gazebo.
+- **Dynamic Visualization**:
+  - **OccupancyGrid**: Publishes the maze layout to the `/map` topic.
+  - **Marker Visualization**: 
+    - **Walls**: Rendered as 3D cubes on the `/walls` topic.
+    - **Scan/FoV**: A simulated field of view rendered as a triangle list on the `/scan` topic.
+  - **TF Broadcasting**: Real-time tracking of the robot's position from `map` to `base_link`.
+- **Configurable Maze**: Easily define your own maze layout in a simple Python list within `maze.py`.
+- **Pathfinding & Exploration**:
+  - **DFS Exploration**: The default solver uses a stack-based Depth-First Search for exploration.
+  - **A* Algorithm**: An implementation of A* is available in `astar.py` for optimal pathfinding.
+
+## Technology Stack
+
+- **ROS 2 (Humble)**: Middleware for node communication and visualization.
+- **Python 3**: Core logic and algorithm implementation.
+- **RViz2**: Primary visualization tool for the occupancy grid and markers.
 
 ## Project Structure
 
-The package `maze_bot` includes:
+The package `maze_solver` includes:
 
-- `urdf/maze_bot.urdf`: Definition of the physical robot (chassis, differential drive wheels, caster wheel, and Lidar sensor plugin).
-- `worlds/maze.world`: A minimalist physics environment structured as an enclosed maze.
-- `maze_bot/maze_solver.py`: The autonomous navigation logic. At its core, the node utilizes a state machine combined with the "Right-Hand Rule" (Wall Follower). It reads 360-degree LiDAR slices, divides them into distinct reactive regions (front, front-left, front-right, left, right), and dynamically calculates turning angular velocities to maintain a specific offset from the walls.
-- `launch/maze.launch.py`: A unified launch file that handles bringing up the Gazebo server, rendering the GUI, spawning the robot entity, initializing the `robot_state_publisher`, and starting the autonomous `maze_solver` node simultaneously.
+- `maze_solver/solver_node.py`: The main ROS 2 node that runs the exploration logic and publishes markers.
+- `maze_solver/maze.py`: Defines the `maze` grid (0 for path, 1 for wall) and `start`/`goal` positions.
+- `maze_solver/astar.py`: A* search implementation for pathfinding.
+- `maze_solver/robot.urdf`: Robot physical description (can be loaded in RViz for a better visual representation).
 
-## Execution Requirements
+## Getting Started
 
-To run the simulation locally on a Linux environment equipped with ROS 2 Humble:
+### Prerequisites
 
-1. Navigate to the root of this workspace.
+- ROS 2 (Humble or newer recommended)
+- `colcon` build tool
+- RViz2
+
+### Installation
+
+1. Navigate to the root of your workspace:
+   ```bash
+   cd maze_ws
+   ```
 2. Build the workspace using `colcon`:
    ```bash
    colcon build
@@ -31,9 +53,22 @@ To run the simulation locally on a Linux environment equipped with ROS 2 Humble:
    ```bash
    source install/setup.bash
    ```
-4. Launch the simulation and solver stack:
-   ```bash
-   ros2 launch maze_bot maze.launch.py
-   ```
 
-Upon launching, the Gazebo visualizer will boot showing the robot within the walled maze. The Python node will take over `/cmd_vel` immediately, independently driving the virtual robot throughout the environment.
+### Execution
+
+To launch the maze solver node:
+```bash
+ros2 run maze_solver solver
+```
+
+### Visualization
+
+To see the robot in action, open RViz2 and configure the following:
+
+1. **Global Options**: Set `Fixed Frame` to `map`.
+2. **Map Display**: Add a Map display and set the topic to `/map`.
+3. **MarkerArray Display**: Add a MarkerArray display and set the topic to `/walls`.
+4. **Marker Display**: Add a Marker display and set the topic to `/scan`.
+5. **TF Display**: Enable to see the `base_link` frame moving through the map.
+
+The robot will start moving immediately, exploring the maze from the starting point to the goal.
